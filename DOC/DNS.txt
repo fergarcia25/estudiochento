@@ -1,0 +1,20 @@
+200.58.112.250
+
+
+
+Nombre 	Tipo 	Contenido 	Acciones
+estudiochento.com	NS	ns3.donweb.com	 
+estudiochento.com	NS	ns4.donweb.com	 
+estudiochento.com	SOA	ns3.hostmar.com root.hostmar.com 2025072102 28800 ...	 
+estudiochento.com	A	200.58.112.250
+
+
+
+bob.ns.cloudflare.com root.ns.cloudflare.com 2025072301 28800 7200 2000000 86400
+
+
+AAA
+
+www
+
+2001:db8:85a3::8a2e:370:7334

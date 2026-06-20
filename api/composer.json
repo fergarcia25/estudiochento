@@ -1,0 +1,14 @@
+{
+  "name": "estudiochento/api",
+  "description": "API REST para Estudio Chento",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

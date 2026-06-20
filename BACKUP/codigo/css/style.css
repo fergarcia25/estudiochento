@@ -1,0 +1,106 @@
+@font-face {
+    font-family: 'bebas_neueregular';
+    src: url('bebasneue_0-webfont.eot');
+    src: url('bebasneue_0-webfont.eot?#iefix') format('embedded-opentype'),
+         url('bebasneue_0-webfont.woff') format('woff'),
+         url('bebasneue_0-webfont.ttf') format('truetype'),
+         url('bebasneue_0-webfont.svg#bebas_neueregular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+ul,li{
+	list-style:none;
+}
+
+body{
+	background:#FFF;
+	font-family:Arial, Helvetica, sans-serif;
+}
+
+h1{
+	font-size:30px;
+	padding:50px 0;
+	color:#CCC;
+	font-family: 'bebas_neueregular';
+}
+
+h2{
+	font-size:30px;
+	color:#999;
+	font-family: 'bebas_neueregular';
+}
+
+
+header{
+	float:left;
+	background:#F0F0F0;
+	z-index:1;
+	width:100%;
+	text-align:center;
+}
+
+header p{
+	margin:auto;
+	text-align:center;
+	font-size:14px;
+}
+	
+
+#posheader{
+	width:100%;
+	float:left;
+	height:120px;
+	background:#FFF url(../img/header.jpg) bottom no-repeat;
+}
+
+.center{
+	text-align:center;
+}
+
+.bebas{
+	font-family: 'bebas_neueregular';
+}
+
+
+#nav{
+	
+
+}
+
+
+
+#nav ul li a{
+	background:#f0f0f0;
+	width:96%;
+	float:left;
+	margin:5px 0;
+	padding:2%;
+	color:#333
+}
+
+#nav ul li a:hover{
+	background:#DADADA;
+}
+
+footer{
+	font-size:10px;
+	padding:50px 0 30px 0;
+	float:left;
+	z-index:1;
+	width:100%;
+	text-align:center;
+}
+
+.none{
+	display:none;
+}
+
+	
+.parrafo{
+	float:left;
+	padding:20px;
+	font-size:14px;
+	color:#333;
+}

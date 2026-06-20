@@ -1,0 +1,312 @@
+# ESTUDIO CHENTO - Documentación del Sitio Web
+
+---
+
+## 1. INFORMACIÓN GENERAL
+
+| Campo | Valor |
+|---|---|
+| **Sitio** | estudiochento.com |
+| **WhatsApp** | +54 9 351 219-0843 |
+| **Email contacto** | consultas@estudiochento.com |
+| **Google Analytics** | G-5K8EJSLSBP |
+| **Framework Frontend** | React 18 + Vite 6 |
+| **Backend** | PHP 8.3+ (API REST) |
+| **Template original** | Soft Landing 2106 (tooplate.com) |
+
+---
+
+## 2. ESTRUCTURA DEL PROYECTO
+
+```
+estudiochento/
+├── frontend/                    # React + Vite
+│   ├── public/images/           # Assets estáticos (logos, backgrounds, team)
+│   ├── src/
+│   │   ├── components/          # Componentes React
+│   │   ├── hooks/               # Custom hooks
+│   │   ├── services/            # API client
+│   │   ├── App.jsx              # Componente raíz
+│   │   ├── App.css              # Estilos globales + variables CSS
+│   │   └── main.jsx             # Entry point
+│   ├── dist/                    # Build de producción
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── api/                         # PHP API REST
+│   ├── public/index.php         # Entry point (front controller)
+│   ├── src/
+│   │   ├── Controllers/         # Controladores
+│   │   ├── Helpers/             # Helpers (Security, Response)
+│   │   ├── Middleware/          # Middleware (CORS)
+│   │   └── Router.php           # Router simple
+│   ├── vendor/                  # Dependencias Composer
+│   ├── composer.json
+│   └── .htaccess
+├── index.html                   # Sitio original (legacy)
+├── css/                         # Estilos originales (legacy)
+├── js/                          # Scripts originales (legacy)
+├── images/                      # Imágenes originales (legacy)
+├── DOC/                         # Documentación de infraestructura
+├── config/                      # Config original (functions.php)
+├── _send/                       # Backend contacto original (send_contacto.php)
+├── codigo/                      # Código legacy (Foundation)
+└── AGENTS                       # Este archivo
+```
+
+---
+
+## 3. FRONTEND - React + Vite
+
+### 3.1 Scripts disponibles
+
+```bash
+cd frontend
+npm run dev      # Servidor de desarrollo (puerto 5173)
+npm run build    # Build producción -> dist/
+npm run preview  # Preview del build
+```
+
+### 3.2 Componentes
+
+| Componente | Ruta | Propósito |
+|---|---|---|
+| `Navbar` | `src/components/Navbar.jsx` | Barra de navegación sticky, menú mobile hamburger, scroll suave |
+| `Hero` | `src/components/Hero.jsx` | Sección principal con parallax, CTA |
+| `Servicios` | `src/components/Servicios.jsx` | Tabs de servicios con datos normalizados |
+| `ComoTrabajamos` | `src/components/ComoTrabajamos.jsx` | 3 pasos del proceso |
+| `Contacto` | `src/components/Contacto.jsx` | Formulario con validación y envío AJAX |
+| `Footer` | `src/components/Footer.jsx` | Copyright + redes sociales |
+| `WhatsAppButton` | `src/components/WhatsAppButton.jsx` | Botón flotante de WhatsApp |
+| `Preloader` | `src/components/Preloader.jsx` | Spinner de carga inicial |
+
+### 3.3 Custom Hooks
+
+| Hook | Ruta | Propósito |
+|---|---|---|
+| `useContactForm` | `src/hooks/useContactForm.js` | Manejo de estado del formulario, validación, envío al API |
+
+### 3.4 Configuración de Vite
+
+**Archivo:** `frontend/vite.config.js`
+
+- **Proxy de desarrollo:** `/api` -> `http://localhost:8000`
+- **Build output:** `dist/`
+
+### 3.5 Navbar (Navegación por anclas)
+
+Las secciones se navegan vía `scrollIntoView({ behavior: 'smooth' })` con offset de -70px.
+El navbar cambia de transparente a blanco al scrollear >50px.
+
+### 3.6 Menú mobile
+
+Botón hamburger con animación CSS. Menú lateral derecho (280px) con overlay.
+
+---
+
+## 4. BACKEND - PHP API
+
+### 4.1 Endpoints
+
+| Método | Ruta | Controlador | Descripción |
+|---|---|---|---|
+| POST | `/api/contact` | `ContactController@handle` | Enviar formulario de contacto |
+
+### 4.2 Request/Response
+
+**POST /api/contact**
+
+```json
+// Request
+{
+  "nombre": "Juan Pérez",
+  "email": "juan@ejemplo.com",
+  "telefono": "3511234567",
+  "consulta": "Quiero una página web..."
+}
+
+// Response 200 (success)
+{
+  "message": "Enviado! En breve nos pondremos en contacto.",
+  "data": null
+}
+
+// Response 400 (error)
+{
+  "error": "Por favor, completá tus datos correctamente."
+}
+```
+
+### 4.3 Arquitectura
+
+```
+api/public/index.php          # Front controller
+    ├── CorsMiddleware        # Headers CORS + OPTIONS
+    └── Router                # Enrutamiento POST -> Controller
+         └── ContactController
+              ├── Security::sanitizeInput()
+              ├── Security::sanitizeTextarea()
+              ├── Security::sanitizeEmail()
+              └── mail() -> consultas@estudiochento.com
+```
+
+### 4.4 Seguridad (Helpers/Security.php)
+
+- `sanitizeInput()`: Elimina `) ( / = ' $ ; & # < >` de inputs estándar
+- `sanitizeTextarea()`: Similar pero permite paréntesis, reemplaza `;` por `.`
+- `sanitizeEmail()`: Aplica `filter_var(FILTER_SANITIZE_EMAIL)`
+- En el email HTML se usa `htmlspecialchars()` con UTF-8
+
+### 4.5 Arranque del servidor API
+
+```bash
+# Desarrollo
+php -S localhost:8000 -t api/public
+
+# O desde el directorio raíz
+php -S localhost:8000 -t api/public
+```
+
+---
+
+## 5. CONTENIDO DEL SITIO
+
+### 5.1 Hero (Inicio)
+
+| Elemento | Texto |
+|---|---|
+| Subtítulo | Desarrollo web profesional |
+| Título | Vendé por internet |
+| Descripción | Aumentá tus ventas con una plataforma web |
+| CTA | Comenzar (link a #servicios) |
+
+### 5.2 Servicios (Tabs)
+
+| Tab | Ítems |
+|---|---|
+| **Web** | Páginas institucionales / landing; Blog / web de noticias / catálogos; Proyectos personalizados |
+| **Tiendas** | Tiendas personalizadas; Integración de e-commerce (Magento, Prestashop, WooCommerce) |
+| **Soporte** | Soporte y Mantenimiento web; Servicio de Hosting; Dominios y subdominios |
+| **Plus** | Diseño Responsive; Tecnologías y tendencias actuales; Fácil de usar |
+
+### 5.3 Cómo trabajamos (3 pasos)
+
+| Paso | Título | Tagline |
+|---|---|---|
+| 01 | Comunicación | Contanos tu idea a desarrollar |
+| 02 | Diseño y Propuesta | Le damos forma a tu idea |
+| 03 | Desarrollo | Manos a la obra |
+
+### 5.4 Contacto
+
+Campos: Nombre, Email, Teléfono, Consulta (textarea).
+Envío AJAX a `POST /api/contact`.
+
+### 5.5 Footer
+
+Copyright dinámico + ícono WhatsApp.
+
+---
+
+## 6. ASSETS
+
+### 6.1 Imágenes (frontend/public/images/)
+
+| Archivo | Propósito |
+|---|---|
+| `logo.png` | Logo navbar |
+| `fav.png` | Favicon |
+| `home-bg.jpg` | Background Hero |
+| `feature-mockup.png` | Mockup laptop en Servicios |
+| `team-image1.jpg` | Paso 1 - Comunicación |
+| `team-image2.jpg` | Paso 2 - Diseño y Propuesta |
+| `team-image3.jpg` | Paso 3 - Desarrollo |
+
+### 6.2 Imágenes originales (images/)
+
+Carpeta legacy con variantes de background (home-bg2.jpg, home-bg3.jpg, etc.),
+fotos de stock en `images/randx/` y fotos de productos en `images/files-random/`.
+
+---
+
+## 7. DEPENDENCIAS
+
+### Frontend (npm)
+
+| Paquete | Versión | Propósito |
+|---|---|---|
+| react | ^18.3.1 | UI framework |
+| react-dom | ^18.3.1 | DOM renderer |
+| vite | ^6.0.0 | Build tool |
+| @vitejs/plugin-react | ^4.3.4 | Vite React plugin |
+
+### Backend (Composer)
+
+| Paquete | Versión | Propósito |
+|---|---|---|
+| php | >=8.1 | Runtime |
+| phpmailer/phpmailer | ^6.9 | Email (no usado actualmente, se usa mail()) |
+
+---
+
+## 8. FLUJO DE TRABAJO
+
+### Desarrollo
+
+```bash
+# Terminal 1 - API PHP
+php -S localhost:8000 -t api/public
+
+# Terminal 2 - Frontend React
+cd frontend && npm run dev
+# Abrir http://localhost:5173
+```
+
+### Producción
+
+```bash
+cd frontend && npm run build
+# El contenido de frontend/dist/ se sirve como raíz del sitio
+# api/public/index.php maneja las rutas /api/*
+```
+
+### Configuración Apache (Laragon)
+
+```apache
+# Servir React build como raíz
+DocumentRoot "C:/Work/WorkSpace/laragon/www/estudiochento/frontend/dist"
+
+# API PHP
+Alias /api "C:/Work/WorkSpace/laragon/www/estudiochento/api/public"
+
+<Directory "C:/Work/WorkSpace/laragon/www/estudiochento/api/public">
+    AllowOverride All
+    Require all granted
+</Directory>
+```
+
+---
+
+## 9. SITIO ORIGINAL (Legacy)
+
+El sitio original se mantiene intacto para referencia:
+
+| Archivo | Propósito |
+|---|---|
+| `index.html` | Página onepage original con smooth scrolling |
+| `js/custom.js` | jQuery: preloader, parallax (Stellar), Owl Carousel, smoothScroll, contacto AJAX |
+| `css/style.css` | Estilos custom basados en template Soft Landing |
+| `css/main.css` | Bootstrap 5 rebuild parcial (grid, tablas, reset) |
+| `config/functions.php` | Funciones anti_hack para sanitización |
+| `_send/send_contacto.php` | Backend de formulario con PHPMailer 5.2 |
+| `DOC/` | Documentación de SSL, Cloudflare API, DNS, Email |
+| `codigo/` | Código legacy con Foundation.js |
+
+---
+
+## 10. INFRAESTRUCTURA (de DOC/)
+
+- **SSL:** Certificado activo vía Cloudflare
+- **DNS:** Gestionado en Cloudflare
+- **Hosting:** Ferozo (referencia en send_contacto.php legacy)
+- **Email:** consultas@estudiochento.com
